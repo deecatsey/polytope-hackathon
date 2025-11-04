@@ -1,2 +1,7 @@
 include:
   - repo: gh:bluetext-io/bluetext
+  - modules/video-app
+tools:
+  default:
+    run:
+      - tool: "video-app"
