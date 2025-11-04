@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Upload & Record App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📹 Video Upload & Record</h1>
+            <p>Upload a video file or use the recording interface</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="upload">Upload Video</button>
+            <button class="tab-btn" data-tab="record">Record Video</button>
+        </div>
+
+        <!-- Upload Tab -->
+        <div class="tab-content active" id="upload-tab">
+            <div class="upload-area" id="upload-area">
+                <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h3>Drag & Drop your video here</h3>
+                <p>or</p>
+                <label for="file-input" class="file-label">
+                    <input type="file" id="file-input" accept="video/*" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                        Browse Files
+                    </button>
+                </label>
+                <p class="file-info">Supported formats: MP4, WebM, MOV, AVI</p>
+            </div>
+
+            <div class="upload-preview" id="upload-preview" style="display: none;">
+                <div class="preview-header">
+                    <h3>Selected Video</h3>
+                    <button class="btn-close" id="clear-upload">×</button>
+                </div>
+                <video id="preview-video" controls></video>
+                <div class="file-details" id="file-details"></div>
+                <button class="btn btn-success" id="upload-btn">Upload Video</button>
+            </div>
+        </div>
+
+        <!-- Record Tab -->
+        <div class="tab-content" id="record-tab">
+            <div class="record-area">
+                <div class="camera-preview" id="camera-preview">
+                    <div class="mock-camera">
+                        <svg class="camera-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <p class="mock-text">Camera Preview (Mock UI)</p>
+                        <p class="mock-subtext">Recording functionality coming soon</p>
+                    </div>
+                </div>
+
+                <div class="record-controls">
+                    <div class="recording-status" id="recording-status">
+                        <span class="status-indicator"></span>
+                        <span id="status-text">Ready to Record</span>
+                    </div>
+                    <div class="timer" id="timer">00:00</div>
+                    
+                    <div class="control-buttons">
+                        <button class="btn btn-record" id="record-btn">
+                            <span class="record-icon"></span>
+                            Start Recording
+                        </button>
+                        <button class="btn btn-secondary" id="stop-btn" disabled>
+                            <span class="stop-icon"></span>
+                            Stop
+                        </button>
+                    </div>
+
+                    <div class="mock-notice">
+                        ℹ️ This is a mock recording interface. Actual recording functionality is not implemented.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Progress -->
+        <div class="upload-status" id="upload-status" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="upload-message">Uploading...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
